@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Realidad Aumentada Simulada - Física 7°</title>
+
+  <!-- A-Frame y AR.js -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #panel {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.75);
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    button {
+      background: #00bcd4;
+      border: none;
+      padding: 8px 12px;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #4dd0e1;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PANEL DE CONTROL -->
+<div id="panel">
+  <button onclick="mostrar('mru')">MRU</button>
+  <button onclick="mostrar('plano')">Plano Inclinado</button>
+  <button onclick="mostrar('newton')">Newton</button>
+  <button onclick="mostrar('caida')">Caída Libre</button>
+</div>
+
+<!-- ESCENA AR -->
+<a-scene
+  embedded
+  arjs="sourceType: webcam; debugUIEnabled: false;"
+  renderer="logarithmicDepthBuffer: true;"
+>
+
+  <a-marker preset="hiro">
+
+    <!-- MRU -->
+    <a-box id="mru" position="-1 0.3 0" color="red" visible="true">
+      <a-animation
+        attribute="position"
+        from="-1 0.3 0"
+        to="1 0.3 0"
+        dur="3000"
+        direction="alternate"
+        repeat="indefinite">
+      </a-animation>
+    </a-box>
+
+    <!-- PLANO INCLINADO -->
+    <a-plane id="plano" position="0 0 0" rotation="-30 0 0"
+      width="2" height="1" color="#8d6e63" visible="false">
+    </a-plane>
+
+    <a-sphere id="bolaPlano" radius="0.15" color="blue"
+      position="0 0.6 0.3" visible="false">
+      <a-animation
+        attribute="position"
+        from="0 0.6 0.3"
+        to="0 -0.1 -0.6"
+        dur="2500"
+        repeat="indefinite">
+      </a-animation>
+    </a-sphere>
+
+    <!-- NEWTON -->
+    <a-box id="newton" position="0 0.3 0" color="green" visible="false">
+      <a-animation
+        attribute="position"
+        from="0 0.3 0"
+        to="0.8 0.3 0"
+        dur="1200"
+        direction="alternate"
+        repeat="indefinite">
+      </a-animation>
+    </a-box>
+
+    <a-text
+      value="Acción ↔ Reacción"
+      position="0 1 0"
+      scale="0.7 0.7 0.7"
+      color="white"
+      visible="false"
+      id="textoNewton">
+    </a-text>
+
+    <!-- CAÍDA LIBRE -->
+    <a-sphere id="caida" radius="0.15" color="yellow"
+      position="1 1.2 0" visible="false">
+      <a-animation
+        attribute="position"
+        from="1 1.2 0"
+        to="1 0.1 0"
+        dur="1000"
+        easing="ease-in"
+        repeat="indefinite">
+      </a-animation>
+    </a-sphere>
+
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+<script>
+  const simulaciones = ['mru', 'plano', 'bolaPlano', 'newton', 'textoNewton', 'caida'];
+
+  function mostrar(tipo) {
+    simulaciones.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('visible', 'false');
+    });
+
+    if (tipo === 'mru') {
+      document.getElementById('mru').setAttribute('visible', 'true');
+    }
+
+    if (tipo === 'plano') {
+      document.getElementById('plano').setAttribute('visible', 'true');
+      document.getElementById('bolaPlano').setAttribute('visible', 'true');
+    }
+
+    if (tipo === 'newton') {
+      document.getElementById('newton').setAttribute('visible', 'true');
+      document.getElementById('textoNewton').setAttribute('visible', 'true');
+    }
+
+    if (tipo === 'caida') {
+      document.getElementById('caida').setAttribute('visible', 'true');
+    }
+  }
+</script>
+
+</body>
+</html>
